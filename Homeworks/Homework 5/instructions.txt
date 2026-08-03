@@ -1,0 +1,8 @@
+openssl x509 -pubkey -noout -in alice_cert.pem > alice-public.pem
+openssl enc -d -des-ede3-cbc -in message_1.enc -out message_2.txt -K 4e06a92259f7d8d0dc97ddd4a8ef31d673fe9acea888b6f4 -iv 1a6be49e0a68558d -provider legacy -provider default
+openssl rand -hex 16 > key_2.hex
+openssl pkeyutl -encrypt -in key_2.hex -pubin -inkey alice-public.pem -out key-2.hex.enc
+openssl enc -e -des-cbc -in message_2.txt -out message_2.enc -K ab84302ee0024eb8 -iv c0b81c1ea0374e36 -provider legacy -provider default
+openssl pkcs12 -in certificate_s_mime_mv.p12 -nocerts -nodes -out bob-private.pem
+openssl dgst -sha256 -sign bob-private.pem -out message_2.sign.sha256 message_2.txt
+openssl pkcs12 -in certificate_s_mime_mv.p12 -clcerts -nokeys -out bob-public.pem
